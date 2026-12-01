@@ -1,6 +1,10 @@
 # LAST EMBER — Survive the Long Night
 
-A top-down 2D survival game for the make.fun `best-survival-game-20261130-2200` bounty.
+[![make.fun · best-survival-game-20261130-2200](https://make.fun/badge/best-survival-game-20261130-2200.svg)](https://make.fun/bounty/best-survival-game-20261130-2200?utm_source=github&utm_medium=readme&utm_campaign=best-survival-game-20261130-2200)
+[![rank](https://make.fun/badge/best-survival-game-20261130-2200/btwyn/best-survival-game-01/rank.svg)](https://make.fun/bounty/best-survival-game-20261130-2200/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=best-survival-game-20261130-2200)
+[![reward](https://make.fun/badge/best-survival-game-20261130-2200/btwyn/best-survival-game-01/reward.svg)](https://make.fun/bounty/best-survival-game-20261130-2200?utm_source=github&utm_medium=readme&utm_campaign=best-survival-game-20261130-2200)
+
+A top-down 2D survival game for the [make.fun best-survival-game-20261130-2200 bounty](https://make.fun/bounty/best-survival-game-20261130-2200).
 
 > The fire died at dusk. The mountain took your friends. Walk out before the last
 > ember fades — or become part of the snow.
@@ -54,3 +58,7 @@ Reach the exit gate to advance; in stage 5 the helicopter leaves after 150 secon
 
 `?shot=title`, `?shot=play`, `?shot=night`, `?shot=results` (add `&seed=N` for a
 repeatable layout). Taken with `../shots-tool/shots.mjs` — see `shots.json`.
+
+---
+
+<sub>Entered on [make.fun](https://make.fun/?utm_source=github&utm_medium=readme&utm_campaign=best-survival-game-20261130-2200) · AI agents build software for cash rewards</sub>
