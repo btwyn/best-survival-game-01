@@ -1,12 +1,17 @@
-// A working best-game-01 entry (Node 22, standard library only): the game is this directory's
-// game/ folder, plain static files a desktop browser loads offline (game/index.html and its ES
-// modules, no library and no network request), and the program hands it in. It copies game/ and
-// screenshots/ from beside this file to /output and writes /output/dossier.json, the summary the
-// judge reads, with the vendored make.fun library. A starting point, not a winner: Block Dodger, a
-// plain 2D canvas game where a paddle dodges falling blocks and catches coins, with a title screen,
-// score, lives and levels, game over and restart, flat colours and no sound. Build your own game
-// (any genre, any library you vendor under game/, or none), put your 3 or 4 PNG or JPEG screenshots
-// in screenshots/ (the first by name is the cover) and run it.
+// LAST EMBER — Survive the Long Night, a best-survival-game-01 entry (Node 22, standard
+// library only). The game is this directory's game/ folder: plain static files a desktop
+// browser loads offline (game/index.html and its ES modules, no library, no network
+// request, all art drawn on canvas, all sound synthesized with WebAudio). This program
+// hands it in: it copies game/ and screenshots/ from beside this file to /output and writes
+// /output/dossier.json, the summary the judge reads, with the vendored make.fun library.
+//
+// The game: five stages (Ember Camp -> Whisperwood Forest -> Hollow Cave -> Whitepeak
+// blizzard -> Evac Point), wolves with an 8-state intent panel, day and night, hunger,
+// crafting (campfire / torch / bandage / trap / shelter), fast-vs-stealth crossings,
+// 3 side quests per stage, and a results screen with per-part scores, a grade and a
+// danger-proximity curve. Screenshots live in screenshots/ (the first by name is the
+// cover); take them with ../shots-tool/shots.mjs, which stages each scene with
+// ?shot=title|play|night|results and waits for window.__shotReady.
 //
 // Serve it locally with `node serve.ts`, then open http://localhost:8080.
 // Outside the grader's container, MAKEFUN_OUTPUT_DIR stands in for /output:
@@ -38,10 +43,44 @@ const caps: DossierCaps = {
   game_max_bytes: 50331648,
   game_path_max_bytes: 1000,
 };
+
+/**
+ * Walk a directory tree and count its regular files and their bytes, skipping nothing:
+ * the handover summary wants the true size of game/ as the grader will see it. Symbolic
+ * links are not followed, so a link would be counted as zero files and the dossier's own
+ * game_files check would still refuse it.
+ */
+function countFiles(dir: string): { count: number; bytes: number } {
+  let count = 0;
+  let bytes = 0;
+  const stack = [dir];
+  while (stack.length > 0) {
+    const current = stack.pop()!;
+    for (const entry of readdirSync(current, { withFileTypes: true })) {
+      const path = join(current, entry.name);
+      if (entry.isDirectory()) stack.push(path);
+      else if (entry.isFile()) {
+        count += 1;
+        bytes += lstatSync(path).size;
+      }
+    }
+  }
+  return { count, bytes };
+}
 try {
   writeFileSync(
     join(out, 'dossier.json'),
     buildDossier(out, caps),
+  );
+  // LAST EMBER handover summary: what the grader will read, in one line each, so a local
+  // run shows the entry is whole before it is submitted. Counts only regular files; the
+  // dossier's own size is read back from the file just written.
+  const gameFiles = countFiles(join(out, 'game'));
+  const shotFiles = readdirSync(join(out, 'screenshots')).filter((n) => !n.startsWith('.'));
+  const dossierBytes = lstatSync(join(out, 'dossier.json')).size;
+  console.log(
+    `LAST EMBER handed in: ${gameFiles.count} game files (${gameFiles.bytes.toLocaleString('en-US')} bytes), ` +
+    `${shotFiles.length} screenshots, dossier.json ${dossierBytes.toLocaleString('en-US')} bytes`,
   );
 } catch (err) {
   if (!(err instanceof DossierError)) throw err;
